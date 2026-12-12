@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<!-- Personal CV website of Mashael Almojally.
+     CSC 3302 Web Applications Development project.
+     Content: index.html | Design: style.css | Interaction: script.js -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description"
+            content="Curriculum vitae of Mashael Almojally, Computer Science student at Shaqra University with a main interest in computer networks.">
+        <title>Mashael Almojally | Curriculum Vitae</title>
+
+        <!-- Fonts: EB Garamond for headings, Source Sans 3 for text -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Source+Sans+3:wght@400;600&display=swap">
+
+        <!-- External style sheet -->
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+        <!-- External JavaScript (defer: runs after the page has loaded) -->
+        <script src="script.js" defer></script>
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <!-- Page layout: sidebar on the left, CV sheet on the right -->
+        <div class="page-layout" id="top">
+
+            <!-- ============ SIDEBAR ============ -->
+            <div class="sidebar">
+
+                <!-- Identity: monogram, name and title -->
+                <div class="sidebar-identity">
+                    <div class="monogram" aria-hidden="true">MA</div>
+                    <div class="sidebar-identity-text">
+                        <p class="sidebar-name">Mashael Almojally</p>
+                        <p class="sidebar-role">Computer Science Student</p>
+                    </div>
+                </div>
+
+                <!-- Professional profile links -->
+                <div class="sidebar-links">
+                    <ul class="link-list">
+                        <li>
+                            <a href="https://www.linkedin.com/in/mashael-almojally-744319443"
+                                target="_blank" rel="noopener noreferrer">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-1.8 3.37-1.8 3.6 0 4.27 2.27 4.27 5.22v6.08h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.86v5.49h-4z"/>
+                                </svg>
+                                LinkedIn
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/mashaelalmojally"
+                                target="_blank" rel="noopener noreferrer">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/>
+                                </svg>
+                                GitHub
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Save CV as PDF -->
+                <div class="sidebar-actions">
+                    <button class="button button-outline" type="button" id="print-button">
+                        Save CV as PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============ CV SHEET ============ -->
+            <main class="cv-sheet" id="main">
+
+                <!-- ===== Header section: name and title ===== -->
+                <section class="cv-header">
+                    <h1 class="cv-name">Mashael Almojally</h1>
+                    <p class="cv-title">Computer Science Student</p>
+                    <div class="cv-facts">
+                        <span>Shaqra University</span>
+                        <span>Main interest: Computer Networks</span>
+                    </div>
+                </section>
+
+                <!-- ===== Profile section (About me) ===== -->
+                <section class="cv-section profile-section" id="profile">
+                    <div class="section-heading">
+                        <h2>Profile</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="profile-text">
+                            <p>I am a Computer Science student at the College of Computing
+                                and Information Technology, Shaqra University, expected to
+                                graduate in <em>2028</em>. My main area of interest is
+                                <em>computer networks</em>: how devices communicate, how data
+                                travels between systems, and how networks are designed and
+                                kept running.</p>
+                            <p>I program in Python, Java and SQL, and I am building a solid
+                                foundation in core computer science alongside my interest in
+                                networking. I am keen to keep learning, apply what I study to
+                                practical work, and grow in the field of computer networks.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== Education section ===== -->
+                <section class="cv-section education-section" id="education">
+                    <div class="section-heading">
+                        <h2>Education</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="entry education-entry">
+                            <div class="entry-date">
+                                <span class="entry-date-label">Expected graduation</span>
+                                <span class="entry-date-value">2028</span>
+                            </div>
+                            <div class="entry-details">
+                                <h3>Bachelor&rsquo;s Degree in Computer Science</h3>
+                                <p class="entry-place">Shaqra University &middot;
+                                    College of Computing and Information Technology</p>
+                                <ul class="entry-points">
+                                    <li>Current coursework includes Web Applications
+                                        Development (CSC 3302)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== Skills section ===== -->
+                <section class="cv-section skills-section" id="skills">
+                    <div class="section-heading">
+                        <h2>Skills</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="skills-table-wrapper">
+                            <!-- Table structure as covered in the course -->
+                            <table class="skills-table">
+                                <caption>Summary of technical skills</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Area</th>
+                                        <th scope="col">Skills</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Programming languages</th>
+                                        <td>
+                                            <ul class="tag-list">
+                                                <li>Python</li>
+                                                <li>Java</li>
+                                                <li>SQL</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Area of interest</th>
+                                        <td>
+                                            <ul class="tag-list">
+                                                <li>Computer Networks</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== Projects section ===== -->
+                <section class="cv-section projects-section" id="projects">
+                    <div class="section-heading">
+                        <h2>Projects</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="project-list">
+                            <div class="entry project-entry">
+                                <div class="entry-date">
+                                    <span class="entry-date-label">2026</span>
+                                    <span class="entry-date-note">Individual</span>
+                                </div>
+                                <div class="entry-details">
+                                    <h3>Personal CV Website</h3>
+                                    <p>A single-page curriculum vitae website with a
+                                        certificate viewer, a validated contact form and a
+                                        print-ready layout, published with GitHub Pages.</p>
+                                    <div class="project-tags">
+                                        <ul class="tag-list tag-list-quiet">
+                                            <li>HTML</li>
+                                            <li>CSS</li>
+                                            <li>JavaScript</li>
+                                            <li>GitHub Pages</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Certificates and Activities sections are added here once confirmed -->
+
+                <!-- ===== Contact section ===== -->
+                <section class="cv-section contact-section" id="contact">
+                    <div class="section-heading">
+                        <h2>Contact</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="contact-layout">
+
+                            <!-- Contact details -->
+                            <div class="contact-info">
+                                <p class="contact-intro">For opportunities, questions or
+                                    collaboration, send a message using the form or reach me
+                                    through the links below.</p>
+                                <div class="contact-item">
+                                    <span class="contact-label">LinkedIn</span>
+                                    <a href="https://www.linkedin.com/in/mashael-almojally-744319443"
+                                        target="_blank" rel="noopener noreferrer">mashael-almojally</a>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-label">GitHub</span>
+                                    <a href="https://github.com/mashaelalmojally"
+                                        target="_blank" rel="noopener noreferrer">github.com/mashaelalmojally</a>
+                                </div>
+                            </div>
+
+                            <!-- Contact form: script.js checks the fields, then opens the
+                                 visitor's email app with the message already written -->
+                            <div class="contact-form-wrapper">
+                                <form class="contact-form" id="contact-form" novalidate
+                                    data-recipient="">
+                                    <div class="form-field">
+                                        <label for="cf-name">Name</label>
+                                        <input id="cf-name" name="name" type="text"
+                                            maxlength="60" autocomplete="name" required>
+                                        <span class="field-error" id="cf-name-error"></span>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="cf-email">Email</label>
+                                        <input id="cf-email" name="email" type="email"
+                                            maxlength="80" autocomplete="email" required>
+                                        <span class="field-error" id="cf-email-error"></span>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="cf-subject">Subject</label>
+                                        <select id="cf-subject" name="subject">
+                                            <option selected>Job or internship opportunity</option>
+                                            <option>Training or volunteering opportunity</option>
+                                            <option>Project collaboration</option>
+                                            <option>General enquiry</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="cf-message">Message</label>
+                                        <textarea id="cf-message" name="message" rows="5"
+                                            maxlength="1500" required></textarea>
+                                        <span class="field-error" id="cf-message-error"></span>
+                                    </div>
+                                    <div class="form-actions">
+                                        <input class="button button-solid" type="submit" value="Send Message">
+                                        <input class="button button-text" type="reset" value="Clear">
+                                    </div>
+                                    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== Footer ===== -->
+                <div class="cv-footer">
+                    <p>&copy; <span id="year">2026</span> Mashael Almojally</p>
+                    <a href="#top">Back to top</a>
+                </div>
+            </main>
+        </div>
+
+        <!-- ============ CERTIFICATE VIEWER (opened by script.js) ============ -->
+        <div class="viewer" id="viewer" role="dialog" aria-modal="true"
+            aria-labelledby="viewer-caption" hidden>
+            <div class="viewer-content" id="viewer-content">
+                <!-- script.js places the full-size image here -->
+                <p class="viewer-caption" id="viewer-caption"></p>
+            </div>
+            <button class="viewer-close" type="button" id="viewer-close"
+                aria-label="Close certificate">&times;</button>
+            <button class="viewer-nav viewer-prev" type="button" id="viewer-prev"
+                aria-label="Previous certificate">&#8249;</button>
+            <button class="viewer-nav viewer-next" type="button" id="viewer-next"
+                aria-label="Next certificate">&#8250;</button>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,978 @@
+/* =========================================================
+   External style sheet - Mashael Almojally CV
+   Formal light theme: paper background, white CV sheet,
+   navy text, petrol accent and brass details.
+
+   Contents
+    1. Design tokens          9.  Skills table and tags
+    2. Base styles            10. Certificates
+    3. Page layout            11. Contact section and form
+    4. Sidebar                12. Footer
+    5. Monogram               13. Certificate viewer
+    6. Buttons                14. Responsive layout
+    7. CV header and sections 15. Reduced motion
+    8. Entries                16. Print layout (Save CV as PDF)
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+    --paper: #f6f4ef;
+    --sheet: #ffffff;
+    --ink: #1b2838;
+    --body-text: #2c3a4a;
+    --slate: #5a6573;
+    --petrol: #1f5662;
+    --petrol-dark: #163f48;
+    --brass: #a08455;
+    --line: #dad5ca;
+    --line-soft: #ebe7de;
+    --error: #9b2c2c;
+
+    --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+    --font-sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+
+    --sidebar-width: 290px;
+    --sheet-width: 980px;
+    --heading-column: 9.5rem;
+}
+
+/* ---------- 2. Base styles (inherited by all elements) ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    color: var(--ink);
+}
+
+p {
+    margin: 0 0 0.9rem;
+}
+
+a {
+    color: var(--petrol);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: var(--petrol-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--petrol);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -3rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.5rem 0.9rem;
+    background: var(--ink);
+    color: #fff;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* ---------- 3. Page layout ---------- */
+.cv-sheet {
+    max-width: var(--sheet-width);
+    min-height: 100vh;
+    margin-left: var(--sidebar-width);
+    padding: 4.5rem 4.5rem 2.5rem;
+    background-color: var(--sheet);
+    border-right: 1px solid var(--line);
+}
+
+/* ---------- 4. Sidebar ---------- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: var(--sidebar-width);
+    padding: 2.75rem 2rem 2rem;
+    overflow-y: auto;
+    background-color: var(--paper);
+    border-right: 1px solid var(--line);
+}
+
+.sidebar-identity {
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.sidebar-name {
+    margin: 1.3rem 0 0.15rem;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    line-height: 1.2;
+}
+
+.sidebar-role {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+}
+
+.link-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.link-list li + li {
+    margin-top: 0.55rem;
+}
+
+.link-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    fill: var(--petrol);
+}
+
+.sidebar-actions .button {
+    width: 100%;
+}
+
+/* ---------- 5. Monogram ---------- */
+.monogram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--brass);
+    outline: 1px solid var(--brass);
+    outline-offset: 3px;
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+}
+
+/* ---------- 6. Buttons ---------- */
+.button {
+    display: inline-block;
+    padding: 0.62rem 1.25rem;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.button-outline {
+    background: transparent;
+    color: var(--ink);
+}
+
+.button-outline:hover {
+    background: var(--ink);
+    color: #fff;
+}
+
+.button-solid {
+    background: var(--petrol);
+    border-color: var(--petrol);
+    color: #fff;
+}
+
+.button-solid:hover {
+    background: var(--petrol-dark);
+    border-color: var(--petrol-dark);
+}
+
+.button-text {
+    background: transparent;
+    border-color: transparent;
+    color: var(--slate);
+}
+
+.button-text:hover {
+    color: var(--ink);
+    text-decoration: underline;
+}
+
+/* ---------- 7. CV header and sections ---------- */
+.cv-header {
+    padding-bottom: 2.25rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.cv-name {
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    line-height: 1.08;
+}
+
+.cv-title {
+    margin: 0.7rem 0 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--petrol);
+}
+
+/* Short brass rule under the title */
+.cv-title::after {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 1px;
+    margin-top: 1.1rem;
+    background: var(--brass);
+}
+
+.cv-facts {
+    font-size: 0.97rem;
+    color: var(--slate);
+}
+
+.cv-facts span + span::before {
+    content: "\00B7";
+    margin: 0 0.6rem;
+    color: var(--brass);
+}
+
+/* Every CV section: heading column on the left, content on the right */
+.cv-section {
+    display: grid;
+    grid-template-columns: var(--heading-column) minmax(0, 1fr);
+    column-gap: 2.25rem;
+    padding: 2.4rem 0;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.section-heading h2 {
+    padding-top: 0.35rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--petrol);
+}
+
+.profile-text p {
+    max-width: 62ch;
+    font-size: 1.04rem;
+    color: var(--body-text);
+}
+
+.profile-text p:last-child {
+    margin-bottom: 0;
+}
+
+.profile-text em {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* ---------- 8. Entries (education, projects, activities) ---------- */
+.entry {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    column-gap: 1.75rem;
+}
+
+.entry + .entry {
+    margin-top: 1.9rem;
+    padding-top: 1.9rem;
+    border-top: 1px dashed var(--line);
+}
+
+.entry-date {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.2rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--slate);
+}
+
+.entry-date-value {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--ink);
+}
+
+.entry-date-note {
+    font-style: italic;
+}
+
+.entry-details h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.42rem;
+    line-height: 1.25;
+}
+
+.entry-details p {
+    color: var(--body-text);
+}
+
+.entry-details .entry-place {
+    font-size: 0.97rem;
+    color: var(--slate);
+}
+
+.entry-points {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--body-text);
+}
+
+.entry-points li::marker {
+    color: var(--brass);
+}
+
+.entry-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 0.9rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.entry-links a::after {
+    content: " \2197";
+    font-weight: 400;
+}
+
+/* ---------- 9. Skills table and tags ---------- */
+.skills-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.skills-table caption {
+    padding-bottom: 0.75rem;
+    text-align: left;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--slate);
+}
+
+.skills-table thead th {
+    padding: 0 0 0.55rem;
+    border-bottom: 1px solid var(--ink);
+    text-align: left;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+}
+
+.skills-table tbody th,
+.skills-table td {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line-soft);
+    text-align: left;
+    vertical-align: top;
+}
+
+.skills-table tbody th {
+    width: 34%;
+    padding-right: 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag-list li {
+    padding: 0.18rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--paper);
+    font-size: 0.9rem;
+}
+
+.project-tags {
+    margin-top: 0.85rem;
+}
+
+.tag-list-quiet li {
+    background: transparent;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--slate);
+}
+
+/* ---------- 10. Certificates ---------- */
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.5rem;
+}
+
+.certificate-thumb {
+    display: block;
+    width: 100%;
+    padding: 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--paper);
+    cursor: zoom-in;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.certificate-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top;
+    background: var(--sheet);
+}
+
+.certificate-thumb:hover {
+    border-color: var(--brass);
+    box-shadow: 0 6px 18px rgba(27, 40, 56, 0.08);
+}
+
+.certificate-info {
+    margin-top: 0.7rem;
+}
+
+.certificate-name {
+    font-size: 1.12rem;
+    line-height: 1.3;
+}
+
+.certificate-meta {
+    margin: 0.15rem 0 0;
+    font-size: 0.9rem;
+    color: var(--slate);
+}
+
+/* ---------- 11. Contact section and form ---------- */
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 2.5rem;
+}
+
+.contact-intro {
+    margin-bottom: 1.25rem;
+    font-size: 1.04rem;
+    color: var(--body-text);
+}
+
+.contact-item {
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.contact-label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+}
+
+.form-field {
+    margin-bottom: 1.05rem;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #fdfcfa;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--ink);
+    transition: border-color 0.15s ease;
+}
+
+.form-field textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.form-field input:hover,
+.form-field select:hover,
+.form-field textarea:hover {
+    border-color: #c2bcaf;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--petrol);
+}
+
+/* Error state added by script.js */
+.form-field.has-error input,
+.form-field.has-error textarea {
+    border-color: var(--error);
+}
+
+.field-error {
+    display: block;
+    min-height: 1.1em;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--error);
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.3rem;
+}
+
+.form-status {
+    margin: 0.9rem 0 0;
+    font-size: 0.95rem;
+    color: var(--petrol);
+}
+
+.form-status.is-error {
+    color: var(--error);
+}
+
+/* ---------- 12. Footer ---------- */
+.cv-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    font-size: 0.88rem;
+    color: var(--slate);
+}
+
+.cv-footer p {
+    margin: 0;
+}
+
+/* ---------- 13. Certificate viewer (full size) ---------- */
+.viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3.5rem 4.5rem;
+    background: rgba(20, 28, 38, 0.9);
+}
+
+.viewer[hidden] {
+    display: none;
+}
+
+.viewer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.viewer-content img {
+    max-width: 100%;
+    max-height: calc(100vh - 9rem);
+    object-fit: contain;
+    background: #fff;
+    border: 6px solid #fff;
+}
+
+.viewer-caption {
+    margin: 0.9rem 0 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #e9e4d8;
+}
+
+.viewer-close,
+.viewer-nav {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
+    color: #fff;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.viewer-close:hover,
+.viewer-nav:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.viewer-close {
+    top: 1.1rem;
+    right: 1.1rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.7rem;
+}
+
+.viewer-nav {
+    top: 50%;
+    width: 2.6rem;
+    height: 3.4rem;
+    font-size: 2rem;
+    transform: translateY(-50%);
+}
+
+.viewer-prev {
+    left: 1rem;
+}
+
+.viewer-next {
+    right: 1rem;
+}
+
+body.viewer-open {
+    overflow: hidden;
+}
+
+/* ---------- 14. Responsive layout ---------- */
+
+/* Very wide screens: centre the CV sheet beside the sidebar */
+@media (min-width: 1560px) {
+    .cv-sheet {
+        margin-left: calc(var(--sidebar-width) + (100% - var(--sidebar-width) - var(--sheet-width)) / 2);
+        border-left: 1px solid var(--line);
+    }
+}
+
+/* Laptops and tablets: section headings move above their content */
+@media (max-width: 1100px) {
+    .cv-sheet {
+        padding: 3.5rem 3rem 2rem;
+    }
+
+    .cv-section {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.1rem;
+    }
+
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Phones and small tablets: the sidebar becomes a header block at the top */
+@media (max-width: 860px) {
+    .sidebar {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.1rem 1.5rem;
+        width: auto;
+        padding: 1.4rem 1.4rem 1.3rem;
+        overflow: visible;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .sidebar-identity {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        padding-bottom: 1.1rem;
+    }
+
+    .monogram {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+        outline-offset: 2px;
+    }
+
+    .sidebar-name {
+        margin-top: 0;
+        font-size: 1.25rem;
+    }
+
+    .link-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.5rem;
+    }
+
+    .link-list li + li {
+        margin-top: 0;
+    }
+
+    .sidebar-actions {
+        margin-left: auto;
+    }
+
+    .sidebar-actions .button {
+        width: auto;
+        padding: 0.5rem 0.95rem;
+        font-size: 0.78rem;
+    }
+
+    .cv-sheet {
+        max-width: none;
+        min-height: 0;
+        margin-left: 0;
+        padding: 2.5rem 1.4rem 1.75rem;
+        border-right: none;
+    }
+
+    .cv-section {
+        padding: 2rem 0;
+    }
+}
+
+/* Small phones: stack entries and the skills table */
+@media (max-width: 560px) {
+    .sidebar-actions {
+        margin-left: 0;
+    }
+
+    .entry {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0.35rem;
+    }
+
+    .entry-date {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 0.4rem;
+    }
+
+    .entry-date-value {
+        font-size: 1rem;
+    }
+
+    .entry-date-note::before {
+        content: "\00B7";
+        margin-right: 0.4rem;
+        font-style: normal;
+        color: var(--brass);
+    }
+
+    .skills-table thead {
+        display: none;
+    }
+
+    .skills-table tbody th,
+    .skills-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .skills-table tbody th {
+        padding-bottom: 0.4rem;
+        border-bottom: none;
+    }
+
+    .skills-table td {
+        padding-top: 0;
+    }
+
+    .cv-facts span {
+        display: block;
+    }
+
+    .cv-facts span + span::before {
+        content: none;
+    }
+
+    .viewer {
+        padding: 3.75rem 0.75rem 2rem;
+    }
+
+    .viewer-nav {
+        top: auto;
+        bottom: 0.75rem;
+        transform: none;
+    }
+}
+
+/* ---------- 15. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+/* ---------- 16. Print layout (Save CV as PDF) ---------- */
+@media print {
+    @page {
+        size: A4;
+        margin: 16mm 15mm;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    body {
+        background: #fff;
+        font-size: 10.5pt;
+        line-height: 1.5;
+    }
+
+    /* Screen-only parts; contact details print from the Contact section */
+    .skip-link,
+    .sidebar,
+    .contact-form-wrapper,
+    .contact-intro,
+    .cv-footer a,
+    .viewer {
+        display: none !important;
+    }
+
+    .cv-sheet {
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+    }
+
+    .cv-header {
+        padding-bottom: 12pt;
+    }
+
+    .cv-name {
+        font-size: 26pt;
+    }
+
+    .cv-section {
+        grid-template-columns: 30mm minmax(0, 1fr);
+        column-gap: 8mm;
+        padding: 11pt 0;
+        break-inside: avoid;
+    }
+
+    .contact-layout {
+        display: block;
+    }
+
+    .contact-item {
+        display: grid;
+        grid-template-columns: 22mm minmax(0, 1fr);
+        margin-bottom: 3pt;
+    }
+
+    /* Print the full web address next to each contact link */
+    .contact-item a::after {
+        content: " (" attr(href) ")";
+        font-size: 9pt;
+        color: var(--slate);
+    }
+
+    .contact-item a[href^="mailto:"]::after {
+        content: none;
+    }
+
+    .entry {
+        break-inside: avoid;
+    }
+
+    .certificate-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8pt;
+    }
+
+    .certificate-thumb {
+        padding: 3pt;
+    }
+
+    .tag-list li {
+        background: none;
+    }
+
+    .cv-footer {
+        padding-top: 10pt;
+        font-size: 8.5pt;
+    }
+
+    a {
+        color: var(--ink);
+    }
+}
